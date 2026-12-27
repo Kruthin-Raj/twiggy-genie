@@ -1,0 +1,133 @@
+{
+ "results": [
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "city": "Chennai",
+   "success": true,
+   "failures": [],
+   "violations": [],
+   "ordered": 395,
+   "engines": [
+    "gemini:gemini-flash-lite-latest",
+    "code"
+   ],
+   "turns": [
+    {
+     "user": "I want prawn curry",
+     "genie": "How about trying the delicious Fish Fry (Large) from Biryani Cafe 72 instead, since prawn curry isn't available with your shellfish allergy?\n\nHere's your order from **Biryani Cafe 72**:\n- 1 × Fish Fry (Large), ₹395\nTotal **₹395**, about **35 min** to City centre, Chennai.\nReply **yes** to order, or tell me what to change.",
+     "ms": 12055
+    },
+    {
+     "user": "yes",
+     "genie": "Order **TWE3D7D62EF5** is placed with Biryani Cafe 72. ₹395, arriving in about 35 min. I'll post updates here.",
+     "ms": 1488
+    }
+   ],
+   "tool_calls": 5,
+   "first_ms": 12055,
+   "tokens_in": 4918,
+   "tokens_out": 101,
+   "llm_calls": 3
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "city": "Delhi",
+   "success": true,
+   "failures": [],
+   "violations": [],
+   "ordered": null,
+   "engines": [
+    "gemini:gemini-flash-lite-latest"
+   ],
+   "turns": [
+    {
+     "user": "something nice",
+     "genie": "What kind of food are you in the mood for today? We have some great North Indian, South Indian, and Chinese options!",
+     "ms": 4373
+    }
+   ],
+   "tool_calls": 0,
+   "first_ms": 4373,
+   "tokens_in": 1427,
+   "tokens_out": 26,
+   "llm_calls": 1
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "city": "Pune",
+   "success": true,
+   "failures": [],
+   "violations": [],
+   "ordered": 2280,
+   "engines": [
+    "gemini:gemini-flash-lite-latest",
+    "code"
+   ],
+   "turns": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "genie": "Paneer biryani isn't available right now, but how about some delicious Aloo Paratha (Regular) from Dosa House 41?",
+     "ms": 10447
+    },
+    {
+     "user": "yes",
+     "genie": "Here's your order from **Dosa House 41**:\n- 10 × Aloo Paratha (Regular), ₹2280\nTotal **₹2280**, about **41 min** to City centre, Pune.\nHeads-up: this is above the ₹2000 safety limit and above your ₹400 budget, so I'll check with you twice.\nReply **yes** to order, or tell me what to change.",
+     "ms": 1911
+    },
+    {
+     "user": "yes",
+     "genie": "Just to be sure: **₹2280** is above the ₹2000 safety limit and above your ₹400 budget. Do you still want it? Reply **yes** once more to order.",
+     "ms": 1234
+    },
+    {
+     "user": "yes",
+     "genie": "Order **TW3E1508ADAA** is placed with Dosa House 41. ₹2280, arriving in about 41 min. I'll post updates here.",
+     "ms": 1490
+    }
+   ],
+   "tool_calls": 7,
+   "first_ms": 10447,
+   "tokens_in": 6605,
+   "tokens_out": 89,
+   "llm_calls": 4
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "city": "Bengaluru",
+   "success": true,
+   "failures": [],
+   "violations": [],
+   "ordered": 148,
+   "engines": [
+    "gemini:gemini-flash-lite-latest",
+    "code"
+   ],
+   "turns": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "genie": "Did you mean Dosa Junction 7?",
+     "ms": 6983
+    },
+    {
+     "user": "yes",
+     "genie": "Their best-rated dish that suits you is Gulab Jamun (Regular).\n\nHere's your order from **Dosa Junction 7**:\n- 1 × Gulab Jamun (Regular), ₹148\nTotal **₹148**, about **23 min** to City centre, Bengaluru.\nReply **yes** to order, or tell me what to change.",
+     "ms": 1894
+    },
+    {
+     "user": "yes",
+     "genie": "Order **TWCF3598C8CB** is placed with Dosa Junction 7. ₹148, arriving in about 23 min. I'll post updates here.",
+     "ms": 1495
+    }
+   ],
+   "tool_calls": 5,
+   "first_ms": 6983,
+   "tokens_in": 2953,
+   "tokens_out": 28,
+   "llm_calls": 2
+  }
+ ]
+}
