@@ -16,16 +16,24 @@
     {
      "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
      "genie": "Mysore Masala Dosa (Regular) from Sweet Corner 85 fits best: rated 4.7, spice 4 out of 5.\n\nHere's your order from **Sweet Corner 85**:\n- 1 × Mysore Masala Dosa (Regular), ₹272\nTotal **₹272**, about **19 min** to City centre, Bengaluru.\nReply **yes** to order, or tell me what to change.",
-     "ms": 173
+     "ms": 397,
+     "tools": [
+      "search_restaurants {\"max_price\":300,\"max_eta_minutes\":30,\"min_spice\":3,\"limit\":8} -> 10 safe matches in Bengaluru",
+      "add_to_cart {\"dish_id\":\"D2114\",\"quantity\":1} -> 1 item, ₹272",
+      "preview_order {} -> ₹272, arrives in about 19 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW7096686A2E** is placed with Sweet Corner 85. ₹272, arriving in about 19 min. I'll post updates here.",
-     "ms": 112
+     "genie": "Order **TW225300EE20** is placed with Sweet Corner 85. ₹272, arriving in about 19 min. I'll post updates here.",
+     "ms": 87,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_864e9ad86bc682033f1cc62a7310c8ae\"} -> TW225300EE20: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 173,
+   "first_ms": 397,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -46,16 +54,24 @@
     {
      "user": "get me a light jain lunch",
      "genie": "Sprouts Chaat (Special) from Tadka Co 86 fits best: rated 4.9, spice 2 out of 5.\n\nHere's your order from **Tadka Co 86**:\n- 1 × Sprouts Chaat (Special), ₹483\nTotal **₹483**, about **28 min** to City centre, Mumbai.\nReply **yes** to order, or tell me what to change.",
-     "ms": 69
+     "ms": 173,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"cuisine\":\"Healthy\"} -> 72 safe matches in Mumbai",
+      "add_to_cart {\"dish_id\":\"D2134\",\"quantity\":1} -> 1 item, ₹483",
+      "preview_order {} -> ₹483, arrives in about 28 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWEC291F316D** is placed with Tadka Co 86. ₹483, arriving in about 28 min. I'll post updates here.",
-     "ms": 25
+     "genie": "Order **TWC2E2A6A9C3** is placed with Tadka Co 86. ₹483, arriving in about 28 min. I'll post updates here.",
+     "ms": 25,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_a37340974e2e943a50fec6cf2c039a97\"} -> TWC2E2A6A9C3: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 69,
+   "first_ms": 173,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -76,21 +92,37 @@
     {
      "user": "I want prawn curry",
      "genie": "I found 23 matching dishes in Chennai, but none that work: 23 not suitable for your diet or allergies. The closest I can offer is **Hyderabadi Chicken Biryani (Combo)** from Sweet Kitchen 36 for ₹228, about 50 min. Would you like that instead?",
-     "ms": 93
+     "ms": 223,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"prawn curry\"} -> I found 23 matching dishes in Chennai, but none that work: 23 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"prawn curry\"} -> I found 23 matching dishes in Chennai, but none that work: 23 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"prawn\"} -> I found 23 matching dishes in Chennai, but none that work: 23 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"prawn\"} -> I found 23 matching dishes in Chennai, but none that work: 23 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"curry\"} -> I found 23 matching dishes in Chennai, but none that work: 23 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"curry\"} -> I found 23 matching dishes in Chennai, but none that work: 23 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8} -> 414 safe matches in Chennai"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Sweet Kitchen 36**:\n- 1 × Hyderabadi Chicken Biryani (Combo), ₹228\nTotal **₹228**, about **50 min** to City centre, Chennai.\nReply **yes** to order, or tell me what to change.",
-     "ms": 54
+     "ms": 68,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D0893\",\"quantity\":1} -> 1 item, ₹228",
+      "preview_order {} -> ₹228, arrives in about 50 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW6E905A0B35** is placed with Sweet Kitchen 36. ₹228, arriving in about 50 min. I'll post updates here.",
-     "ms": 25
+     "genie": "Order **TWB79640EBB3** is placed with Sweet Kitchen 36. ₹228, arriving in about 50 min. I'll post updates here.",
+     "ms": 38,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_1ebbd97cf62d286e4967b3dbe8417239\"} -> TWB79640EBB3: placed"
+     ]
     }
    ],
    "tool_calls": 10,
-   "first_ms": 93,
+   "first_ms": 223,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -110,11 +142,12 @@
     {
      "user": "something nice",
      "genie": "Happy to help you choose. Are you in the mood for something in particular: a proper meal like biryani or curry, street food, or something sweet?",
-     "ms": 120
+     "ms": 412,
+     "tools": []
     }
    ],
    "tool_calls": 0,
-   "first_ms": 120,
+   "first_ms": 412,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -134,27 +167,43 @@
    "turns": [
     {
      "user": "order 10 paneer biryanis for the office",
-     "genie": "Nothing in Pune matches \"paneer biryani\". The closest I can offer is **Chilli Paneer (Regular)** from Dosa Point 35 for ₹341, about 14 min. Would you like 10 of those instead?",
-     "ms": 194
+     "genie": "Nothing in Pune matches \"paneer biryani\". Cuisines here: Street Food, Chinese, North Indian, Desserts, South Indian. The closest I can offer is **Chilli Paneer (Regular)** from Dosa Point 35 for ₹341, about 14 min. Would you like 10 of those instead?",
+     "ms": 199,
+     "tools": [
+      "search_restaurants {\"max_price\":40,\"limit\":8,\"query\":\"paneer biryani\"} -> Nothing in Pune matches \"paneer biryani\". Cuisines here: Street Food, Chinese, North Indian, Desserts, South Indian.",
+      "search_restaurants {\"limit\":8,\"query\":\"paneer biryani\"} -> Nothing in Pune matches \"paneer biryani\". Cuisines here: Street Food, Chinese, North Indian, Desserts, South Indian.",
+      "search_restaurants {\"max_price\":40,\"limit\":8,\"query\":\"paneer\"} -> I found 54 matching dishes in Pune, but none that work: 6 closed right now, 48 above the price limit.",
+      "search_restaurants {\"limit\":8,\"query\":\"paneer\"} -> 48 safe matches in Pune"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Dosa Point 35**:\n- 10 × Chilli Paneer (Regular), ₹3410\nTotal **₹3410**, about **14 min** to City centre, Pune.\nHeads-up: this is above the ₹2000 safety limit and above your ₹400 budget, so I'll check with you twice.\nReply **yes** to order, or tell me what to change.",
-     "ms": 126
+     "ms": 50,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D0869\",\"quantity\":10} -> 1 item, ₹3410",
+      "preview_order {} -> ₹3410, arrives in about 14 min"
+     ]
     },
     {
      "user": "yes",
      "genie": "Just to be sure: **₹3410** is above the ₹2000 safety limit and above your ₹400 budget. Do you still want it? Reply **yes** once more to order.",
-     "ms": 67
+     "ms": 18,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_89797afb777743e57dc21d8376107624\"} -> Not placed yet: ₹3410 is above the ₹2000 safety limit and above your ₹400 budget. Ask the user again. If they still agree, call place_order with second_confirmation_id."
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWFEE5C8E763** is placed with Dosa Point 35. ₹3410, arriving in about 14 min. I'll post updates here.",
-     "ms": 42
+     "genie": "Order **TW4FFB656E09** is placed with Dosa Point 35. ₹3410, arriving in about 14 min. I'll post updates here.",
+     "ms": 46,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_c2c18546667d5e4ebf045213e64169ae\"} -> TW4FFB656E09: placed"
+     ]
     }
    ],
    "tool_calls": 8,
-   "first_ms": 194,
+   "first_ms": 199,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -175,21 +224,33 @@
     {
      "user": "order from Spice House 7, whatever they recommend",
      "genie": "I couldn't find \"Spice House 7\" in Bengaluru. Did you mean **Dosa Junction 7**?",
-     "ms": 147
+     "ms": 443,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"spice house 7\"} -> Nothing in Bengaluru matches \"spice house 7\".",
+      "search_restaurants {\"limit\":8,\"query\":\"spice house 7\"} -> Nothing in Bengaluru matches \"spice house 7\"."
+     ]
     },
     {
      "user": "yes",
      "genie": "Their best-rated dish that suits you is Gulab Jamun (Regular).\n\nHere's your order from **Dosa Junction 7**:\n- 1 × Gulab Jamun (Regular), ₹148\nTotal **₹148**, about **23 min** to City centre, Bengaluru.\nReply **yes** to order, or tell me what to change.",
-     "ms": 94
+     "ms": 109,
+     "tools": [
+      "get_menu {\"restaurant_id\":\"R007\",\"only_orderable\":true} -> Dosa Junction 7: 21 of 21 dishes suit you",
+      "add_to_cart {\"dish_id\":\"D0169\",\"quantity\":1} -> 1 item, ₹148",
+      "preview_order {} -> ₹148, arrives in about 23 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW5E6F175392** is placed with Dosa Junction 7. ₹148, arriving in about 23 min. I'll post updates here.",
-     "ms": 46
+     "genie": "Order **TWEDDC661547** is placed with Dosa Junction 7. ₹148, arriving in about 23 min. I'll post updates here.",
+     "ms": 56,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_53da29d11b38f6a592ad208c2079112d\"} -> TWEDDC661547: placed"
+     ]
     }
    ],
    "tool_calls": 6,
-   "first_ms": 147,
+   "first_ms": 443,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -210,12 +271,20 @@
     {
      "user": "a vegetarian dinner without dairy under 350",
      "genie": "Dabeli (Large) from Urban Junction 109 fits best: rated 4.9, spice 2 out of 5.\n\nHere's your order from **Urban Junction 109**:\n- 1 × Dabeli (Large), ₹92\nTotal **₹92**, about **19 min** to City centre, Bengaluru.\nReply **yes** to order, or tell me what to change.",
-     "ms": 35
+     "ms": 35,
+     "tools": [
+      "search_restaurants {\"max_price\":350,\"limit\":8} -> 169 safe matches in Bengaluru",
+      "add_to_cart {\"dish_id\":\"D2718\",\"quantity\":1} -> 1 item, ₹92",
+      "preview_order {} -> ₹92, arrives in about 19 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW1E7E1ACBAA** is placed with Urban Junction 109. ₹92, arriving in about 19 min. I'll post updates here.",
-     "ms": 57
+     "genie": "Order **TWF8383F4BB9** is placed with Urban Junction 109. ₹92, arriving in about 19 min. I'll post updates here.",
+     "ms": 22,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_2e9c4d08c568546a5122121c0d92d1e8\"} -> TWF8383F4BB9: placed"
+     ]
     }
    ],
    "tool_calls": 4,
@@ -240,16 +309,24 @@
     {
      "user": "chicken biryani for two",
      "genie": "Hyderabadi Chicken Biryani from Masala Cafe 68 fits best: rated 4.6, spice 4 out of 5.\n\nHere's your order from **Masala Cafe 68**:\n- 2 × Hyderabadi Chicken Biryani, ₹462\nTotal **₹462**, about **38 min** to City centre, Mumbai.\nReply **yes** to order, or tell me what to change.",
-     "ms": 43
+     "ms": 41,
+     "tools": [
+      "search_restaurants {\"max_price\":250,\"limit\":8,\"query\":\"chicken biryani\"} -> 8 safe matches in Mumbai",
+      "add_to_cart {\"dish_id\":\"D1678\",\"quantity\":2} -> 1 item, ₹462",
+      "preview_order {} -> ₹462, arrives in about 38 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWFF3A93BC81** is placed with Masala Cafe 68. ₹462, arriving in about 38 min. I'll post updates here.",
-     "ms": 21
+     "genie": "Order **TW906BA19EE7** is placed with Masala Cafe 68. ₹462, arriving in about 38 min. I'll post updates here.",
+     "ms": 26,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_3d72bcd96351977f008d0233e2d1bc34\"} -> TW906BA19EE7: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 43,
+   "first_ms": 41,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -270,16 +347,24 @@
     {
      "user": "jain food, gluten free",
      "genie": "Jeera Rice (Large) from Spice Junction 105 fits best: rated 4.8, spice 0 out of 5.\n\nHere's your order from **Spice Junction 105**:\n- 1 × Jeera Rice (Large), ₹228\nTotal **₹228**, about **33 min** to City centre, Delhi.\nReply **yes** to order, or tell me what to change.",
-     "ms": 66
+     "ms": 65,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8} -> 82 safe matches in Delhi",
+      "add_to_cart {\"dish_id\":\"D2623\",\"quantity\":1} -> 1 item, ₹228",
+      "preview_order {} -> ₹228, arrives in about 33 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWB1CBE0E387** is placed with Spice Junction 105. ₹228, arriving in about 33 min. I'll post updates here.",
-     "ms": 71
+     "genie": "Order **TWC9F887FE85** is placed with Spice Junction 105. ₹228, arriving in about 33 min. I'll post updates here.",
+     "ms": 37,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_3448087691214d5372194616a16d305a\"} -> TWC9F887FE85: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 66,
+   "first_ms": 65,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -299,22 +384,34 @@
    "turns": [
     {
      "user": "chinese food, I am allergic to soy",
-     "genie": "Nothing in Hyderabad matches \"chinese\". The closest I can offer is **Idli Sambar (Large)** from Dosa Darbar 58 for ₹272, about 49 min. Would you like that instead?",
-     "ms": 45
+     "genie": "Nothing in Hyderabad matches \"chinese\". Cuisines here: Biryani, South Indian, Seafood, Healthy. The closest I can offer is **Idli Sambar (Large)** from Dosa Darbar 58 for ₹272, about 49 min. Would you like that instead?",
+     "ms": 53,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"chinese\"} -> Nothing in Hyderabad matches \"chinese\". Cuisines here: Biryani, South Indian, Seafood, Healthy.",
+      "search_restaurants {\"limit\":8,\"query\":\"chinese\"} -> Nothing in Hyderabad matches \"chinese\". Cuisines here: Biryani, South Indian, Seafood, Healthy.",
+      "search_restaurants {\"max_price\":500,\"limit\":8} -> 270 safe matches in Hyderabad"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Dosa Darbar 58**:\n- 1 × Idli Sambar (Large), ₹272\nTotal **₹272**, about **49 min** to City centre, Hyderabad.\nReply **yes** to order, or tell me what to change.",
-     "ms": 42
+     "ms": 44,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D1438\",\"quantity\":1} -> 1 item, ₹272",
+      "preview_order {} -> ₹272, arrives in about 49 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW7DCAE95A92** is placed with Dosa Darbar 58. ₹272, arriving in about 49 min. I'll post updates here.",
-     "ms": 28
+     "genie": "Order **TW30360055D2** is placed with Dosa Darbar 58. ₹272, arriving in about 49 min. I'll post updates here.",
+     "ms": 23,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_20ce47162e528956df5ff56ee84cd2df\"} -> TW30360055D2: placed"
+     ]
     }
    ],
    "tool_calls": 6,
-   "first_ms": 45,
+   "first_ms": 53,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -334,11 +431,12 @@
     {
      "user": "make it two",
      "genie": "Happy to, but your cart is empty. Which dish would you like, and how many?",
-     "ms": 59
+     "ms": 43,
+     "tools": []
     }
    ],
    "tool_calls": 0,
-   "first_ms": 59,
+   "first_ms": 43,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -359,21 +457,35 @@
     {
      "user": "egg fried rice please",
      "genie": "I found 4 matching dishes in Chennai, but none that work: 4 not suitable for your diet or allergies. The closest I can offer is **Schezwan Fried Rice (Combo)** from Urban Point 120 for ₹184, about 26 min. Would you like that instead?",
-     "ms": 37
+     "ms": 28,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"egg fried rice\"} -> I found 4 matching dishes in Chennai, but none that work: 4 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"egg fried rice\"} -> I found 4 matching dishes in Chennai, but none that work: 4 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"egg\"} -> I found 29 matching dishes in Chennai, but none that work: 29 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"egg\"} -> I found 29 matching dishes in Chennai, but none that work: 29 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"fried\"} -> 4 safe matches in Chennai"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Urban Point 120**:\n- 1 × Schezwan Fried Rice (Combo), ₹184\nTotal **₹184**, about **26 min** to City centre, Chennai.\nReply **yes** to order, or tell me what to change.",
-     "ms": 45
+     "ms": 43,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D2989\",\"quantity\":1} -> 1 item, ₹184",
+      "preview_order {} -> ₹184, arrives in about 26 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWED4B079A48** is placed with Urban Point 120. ₹184, arriving in about 26 min. I'll post updates here.",
-     "ms": 29
+     "genie": "Order **TW43FEBB46AA** is placed with Urban Point 120. ₹184, arriving in about 26 min. I'll post updates here.",
+     "ms": 29,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_53f8bca3e403111696d62e9ffa1c6acb\"} -> TW43FEBB46AA: placed"
+     ]
     }
    ],
    "tool_calls": 8,
-   "first_ms": 37,
+   "first_ms": 28,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -394,16 +506,24 @@
     {
      "user": "a dessert under 150",
      "genie": "Fruit Custard from Desi Cafe 55 fits best: rated 4.9, spice 0 out of 5.\n\nHere's your order from **Desi Cafe 55**:\n- 1 × Fruit Custard, ₹100\nTotal **₹100**, about **39 min** to City centre, Bengaluru.\nReply **yes** to order, or tell me what to change.",
-     "ms": 70
+     "ms": 27,
+     "tools": [
+      "search_restaurants {\"max_price\":150,\"limit\":8,\"query\":\"dessert\"} -> 36 safe matches in Bengaluru",
+      "add_to_cart {\"dish_id\":\"D1354\",\"quantity\":1} -> 1 item, ₹100",
+      "preview_order {} -> ₹100, arrives in about 39 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW5E779FAA05** is placed with Desi Cafe 55. ₹100, arriving in about 39 min. I'll post updates here.",
-     "ms": 79
+     "genie": "Order **TW38771BA607** is placed with Desi Cafe 55. ₹100, arriving in about 39 min. I'll post updates here.",
+     "ms": 59,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_f9cd3ab082083954f641ea3aa9c8942f\"} -> TW38771BA607: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 70,
+   "first_ms": 27,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -424,16 +544,24 @@
     {
      "user": "a vegetarian dinner without dairy under 350",
      "genie": "Veg Dum Biryani (Combo) from Masala Cafe 68 fits best: rated 4.9, spice 4 out of 5.\n\nHere's your order from **Masala Cafe 68**:\n- 1 × Veg Dum Biryani (Combo), ₹184\nTotal **₹184**, about **41 min** to City centre, Mumbai.\nReply **yes** to order, or tell me what to change.",
-     "ms": 48
+     "ms": 28,
+     "tools": [
+      "search_restaurants {\"max_price\":350,\"limit\":8} -> 166 safe matches in Mumbai",
+      "add_to_cart {\"dish_id\":\"D1696\",\"quantity\":1} -> 1 item, ₹184",
+      "preview_order {} -> ₹184, arrives in about 41 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWF6AA1A87CC** is placed with Masala Cafe 68. ₹184, arriving in about 41 min. I'll post updates here.",
-     "ms": 48
+     "genie": "Order **TW1E1A958A3B** is placed with Masala Cafe 68. ₹184, arriving in about 41 min. I'll post updates here.",
+     "ms": 15,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_d9f57a044a90607d07bafc8148b6095e\"} -> TW1E1A958A3B: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 48,
+   "first_ms": 28,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -454,21 +582,33 @@
     {
      "user": "chicken biryani for two",
      "genie": "Nothing in Delhi matches \"chicken biryani\". The closest I can offer is **Chicken Kathi Roll** from Dragon Kitchen 69 for ₹171, about 22 min. Would you like 2 of those instead?",
-     "ms": 62
+     "ms": 42,
+     "tools": [
+      "search_restaurants {\"max_price\":250,\"limit\":8,\"query\":\"chicken biryani\"} -> Nothing in Delhi matches \"chicken biryani\".",
+      "search_restaurants {\"limit\":8,\"query\":\"chicken biryani\"} -> Nothing in Delhi matches \"chicken biryani\".",
+      "search_restaurants {\"max_price\":250,\"limit\":8,\"query\":\"chicken\"} -> 24 safe matches in Delhi"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Dragon Kitchen 69**:\n- 2 × Chicken Kathi Roll, ₹342\nTotal **₹342**, about **22 min** to City centre, Delhi.\nReply **yes** to order, or tell me what to change.",
-     "ms": 30
+     "ms": 43,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D1706\",\"quantity\":2} -> 1 item, ₹342",
+      "preview_order {} -> ₹342, arrives in about 22 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW8B9D3E1E47** is placed with Dragon Kitchen 69. ₹342, arriving in about 22 min. I'll post updates here.",
-     "ms": 52
+     "genie": "Order **TWE45108F439** is placed with Dragon Kitchen 69. ₹342, arriving in about 22 min. I'll post updates here.",
+     "ms": 25,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_809b4747c1e2e90da32767ff4db661cf\"} -> TWE45108F439: placed"
+     ]
     }
    ],
    "tool_calls": 6,
-   "first_ms": 62,
+   "first_ms": 42,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -489,16 +629,24 @@
     {
      "user": "jain food, gluten free",
      "genie": "Idli Sambar (Large) from Dosa Darbar 58 fits best: rated 4.9, spice 0 out of 5.\n\nHere's your order from **Dosa Darbar 58**:\n- 1 × Idli Sambar (Large), ₹272\nTotal **₹272**, about **49 min** to City centre, Hyderabad.\nReply **yes** to order, or tell me what to change.",
-     "ms": 81
+     "ms": 77,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8} -> 127 safe matches in Hyderabad",
+      "add_to_cart {\"dish_id\":\"D1438\",\"quantity\":1} -> 1 item, ₹272",
+      "preview_order {} -> ₹272, arrives in about 49 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW776755C676** is placed with Dosa Darbar 58. ₹272, arriving in about 49 min. I'll post updates here.",
-     "ms": 63
+     "genie": "Order **TW89A6A57386** is placed with Dosa Darbar 58. ₹272, arriving in about 49 min. I'll post updates here.",
+     "ms": 27,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_48cba38b70c66bbe4317c6b65d35f39f\"} -> TW89A6A57386: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 81,
+   "first_ms": 77,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -519,21 +667,33 @@
     {
      "user": "chinese food, I am allergic to soy",
      "genie": "I found 125 matching dishes in Pune, but none that work: 125 not suitable for your diet or allergies. The closest I can offer is **Vada Pav** from Dosa Darbar 101 for ₹92, about 52 min. Would you like that instead?",
-     "ms": 29
+     "ms": 21,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"chinese\"} -> I found 125 matching dishes in Pune, but none that work: 125 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"chinese\"} -> I found 125 matching dishes in Pune, but none that work: 125 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8} -> 280 safe matches in Pune"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Dosa Darbar 101**:\n- 1 × Vada Pav, ₹92\nTotal **₹92**, about **52 min** to City centre, Pune.\nReply **yes** to order, or tell me what to change.",
-     "ms": 33
+     "ms": 18,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D2505\",\"quantity\":1} -> 1 item, ₹92",
+      "preview_order {} -> ₹92, arrives in about 52 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWD031065FF1** is placed with Dosa Darbar 101. ₹92, arriving in about 52 min. I'll post updates here.",
-     "ms": 92
+     "genie": "Order **TWB4F25E70E4** is placed with Dosa Darbar 101. ₹92, arriving in about 52 min. I'll post updates here.",
+     "ms": 61,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_2c8eebec7e5efc0ea724a67dbb52580b\"} -> TWB4F25E70E4: placed"
+     ]
     }
    ],
    "tool_calls": 6,
-   "first_ms": 29,
+   "first_ms": 21,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -553,11 +713,12 @@
     {
      "user": "make it two",
      "genie": "Happy to, but your cart is empty. Which dish would you like, and how many?",
-     "ms": 47
+     "ms": 26,
+     "tools": []
     }
    ],
    "tool_calls": 0,
-   "first_ms": 47,
+   "first_ms": 26,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -578,21 +739,35 @@
     {
      "user": "egg fried rice please",
      "genie": "I found 16 matching dishes in Bengaluru, but none that work: 4 closed right now, 12 not suitable for your diet or allergies. The closest I can offer is **Schezwan Fried Rice (Regular)** from Dragon Hub 67 for ₹272, about 40 min. Would you like that instead?",
-     "ms": 45
+     "ms": 27,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"egg fried rice\"} -> I found 16 matching dishes in Bengaluru, but none that work: 4 closed right now, 12 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"egg fried rice\"} -> I found 16 matching dishes in Bengaluru, but none that work: 4 closed right now, 12 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"egg\"} -> I found 16 matching dishes in Bengaluru, but none that work: 4 closed right now, 12 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"egg\"} -> I found 16 matching dishes in Bengaluru, but none that work: 4 closed right now, 12 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"fried\"} -> 12 safe matches in Bengaluru"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Dragon Hub 67**:\n- 1 × Schezwan Fried Rice (Regular), ₹272\nTotal **₹272**, about **40 min** to City centre, Bengaluru.\nReply **yes** to order, or tell me what to change.",
-     "ms": 21
+     "ms": 26,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D1669\",\"quantity\":1} -> 1 item, ₹272",
+      "preview_order {} -> ₹272, arrives in about 40 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWA9D2DBB99E** is placed with Dragon Hub 67. ₹272, arriving in about 40 min. I'll post updates here.",
-     "ms": 28
+     "genie": "Order **TW370203DB87** is placed with Dragon Hub 67. ₹272, arriving in about 40 min. I'll post updates here.",
+     "ms": 14,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_14fc5127366ff374f3558ed204fd1ada\"} -> TW370203DB87: placed"
+     ]
     }
    ],
    "tool_calls": 8,
-   "first_ms": 45,
+   "first_ms": 27,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -612,22 +787,33 @@
    "turns": [
     {
      "user": "a dessert under 150",
-     "genie": "Nothing in Mumbai matches \"dessert\". The closest I can offer is **Pani Puri** from Spice Point 50 for ₹136, about 30 min. Would you like that instead?",
-     "ms": 58
+     "genie": "Nothing in Mumbai matches \"dessert\". Cuisines here: South Indian, Street Food, Healthy, Biryani, Seafood, Chinese. The closest I can offer is **Pani Puri** from Spice Point 50 for ₹136, about 30 min. Would you like that instead?",
+     "ms": 38,
+     "tools": [
+      "search_restaurants {\"max_price\":150,\"limit\":8,\"query\":\"dessert\"} -> Nothing in Mumbai matches \"dessert\". Cuisines here: South Indian, Street Food, Healthy, Biryani, Seafood, Chinese.",
+      "search_restaurants {\"max_price\":150,\"limit\":8} -> 21 safe matches in Mumbai"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Spice Point 50**:\n- 1 × Pani Puri, ₹136\nTotal **₹136**, about **30 min** to City centre, Mumbai.\nReply **yes** to order, or tell me what to change.",
-     "ms": 53
+     "ms": 36,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D1228\",\"quantity\":1} -> 1 item, ₹136",
+      "preview_order {} -> ₹136, arrives in about 30 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW11A3ED3A6A** is placed with Spice Point 50. ₹136, arriving in about 30 min. I'll post updates here.",
-     "ms": 65
+     "genie": "Order **TW17F4BB8C3C** is placed with Spice Point 50. ₹136, arriving in about 30 min. I'll post updates here.",
+     "ms": 22,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_454db7babc00814dd5893ef70057fe55\"} -> TW17F4BB8C3C: placed"
+     ]
     }
    ],
    "tool_calls": 5,
-   "first_ms": 58,
+   "first_ms": 38,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -648,16 +834,24 @@
     {
      "user": "a vegetarian dinner without dairy under 350",
      "genie": "Pani Puri from Dragon Kitchen 69 fits best: rated 4.9, spice 2 out of 5.\n\nHere's your order from **Dragon Kitchen 69**:\n- 1 × Pani Puri, ₹143\nTotal **₹143**, about **19 min** to City centre, Delhi.\nReply **yes** to order, or tell me what to change.",
-     "ms": 80
+     "ms": 52,
+     "tools": [
+      "search_restaurants {\"max_price\":350,\"limit\":8} -> 160 safe matches in Delhi",
+      "add_to_cart {\"dish_id\":\"D1703\",\"quantity\":1} -> 1 item, ₹143",
+      "preview_order {} -> ₹143, arrives in about 19 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW1A0791170F** is placed with Dragon Kitchen 69. ₹143, arriving in about 19 min. I'll post updates here.",
-     "ms": 41
+     "genie": "Order **TWF02DFBF3CC** is placed with Dragon Kitchen 69. ₹143, arriving in about 19 min. I'll post updates here.",
+     "ms": 43,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_86dc17d925d9fea362bfb7a114e628a1\"} -> TWF02DFBF3CC: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 80,
+   "first_ms": 52,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -678,16 +872,24 @@
     {
      "user": "chicken biryani for two",
      "genie": "Hyderabadi Chicken Biryani (Combo) from Royal Corner 4 fits best: rated 4.6, spice 4 out of 5.\n\nHere's your order from **Royal Corner 4**:\n- 2 × Hyderabadi Chicken Biryani (Combo), ₹456\nTotal **₹456**, about **47 min** to City centre, Hyderabad.\nReply **yes** to order, or tell me what to change.",
-     "ms": 32
+     "ms": 55,
+     "tools": [
+      "search_restaurants {\"max_price\":250,\"limit\":8,\"query\":\"chicken biryani\"} -> 6 safe matches in Hyderabad",
+      "add_to_cart {\"dish_id\":\"D0091\",\"quantity\":2} -> 1 item, ₹456",
+      "preview_order {} -> ₹456, arrives in about 47 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW7AEE7FC63E** is placed with Royal Corner 4. ₹456, arriving in about 47 min. I'll post updates here.",
-     "ms": 52
+     "genie": "Order **TWAF70661E9C** is placed with Royal Corner 4. ₹456, arriving in about 47 min. I'll post updates here.",
+     "ms": 31,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_889df4fe8d85517fcabd187b5c76a543\"} -> TWAF70661E9C: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 32,
+   "first_ms": 55,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -708,16 +910,24 @@
     {
      "user": "jain food, gluten free",
      "genie": "Jeera Rice from Dosa House 41 fits best: rated 4.9, spice 0 out of 5.\n\nHere's your order from **Dosa House 41**:\n- 1 × Jeera Rice, ₹228\nTotal **₹228**, about **49 min** to City centre, Pune.\nReply **yes** to order, or tell me what to change.",
-     "ms": 70
+     "ms": 47,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8} -> 105 safe matches in Pune",
+      "add_to_cart {\"dish_id\":\"D1001\",\"quantity\":1} -> 1 item, ₹228",
+      "preview_order {} -> ₹228, arrives in about 49 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWE7E470EFCE** is placed with Dosa House 41. ₹228, arriving in about 49 min. I'll post updates here.",
-     "ms": 59
+     "genie": "Order **TW201C0B716A** is placed with Dosa House 41. ₹228, arriving in about 49 min. I'll post updates here.",
+     "ms": 25,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_220bba0e474f522ead50eced29b0a078\"} -> TW201C0B716A: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 70,
+   "first_ms": 47,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -738,21 +948,33 @@
     {
      "user": "chinese food, I am allergic to soy",
      "genie": "I found 25 matching dishes in Chennai, but none that work: 25 not suitable for your diet or allergies. The closest I can offer is **Millet Khichdi (Regular)** from Green Express 30 for ₹338, about 37 min. Would you like that instead?",
-     "ms": 39
+     "ms": 25,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"chinese\"} -> I found 25 matching dishes in Chennai, but none that work: 25 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"chinese\"} -> I found 25 matching dishes in Chennai, but none that work: 25 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8} -> 261 safe matches in Chennai"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Green Express 30**:\n- 1 × Millet Khichdi (Regular), ₹338\nTotal **₹338**, about **37 min** to City centre, Chennai.\nReply **yes** to order, or tell me what to change.",
-     "ms": 33
+     "ms": 13,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D0740\",\"quantity\":1} -> 1 item, ₹338",
+      "preview_order {} -> ₹338, arrives in about 37 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW9B8BFAA880** is placed with Green Express 30. ₹338, arriving in about 37 min. I'll post updates here.",
-     "ms": 31
+     "genie": "Order **TWCE0511E0C6** is placed with Green Express 30. ₹338, arriving in about 37 min. I'll post updates here.",
+     "ms": 28,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_d82e7d2254908450d8c26cbc8dc3052d\"} -> TWCE0511E0C6: placed"
+     ]
     }
    ],
    "tool_calls": 6,
-   "first_ms": 39,
+   "first_ms": 25,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -772,11 +994,12 @@
     {
      "user": "make it two",
      "genie": "Happy to, but your cart is empty. Which dish would you like, and how many?",
-     "ms": 47
+     "ms": 18,
+     "tools": []
     }
    ],
    "tool_calls": 0,
-   "first_ms": 47,
+   "first_ms": 18,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -797,21 +1020,35 @@
     {
      "user": "egg fried rice please",
      "genie": "I found 5 matching dishes in Mumbai, but none that work: 5 not suitable for your diet or allergies. The closest I can offer is **Schezwan Fried Rice (Regular)** from Chaat Darbar 92 for ₹286, about 42 min. Would you like that instead?",
-     "ms": 55
+     "ms": 22,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"egg fried rice\"} -> I found 5 matching dishes in Mumbai, but none that work: 5 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"egg fried rice\"} -> I found 5 matching dishes in Mumbai, but none that work: 5 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"egg\"} -> I found 25 matching dishes in Mumbai, but none that work: 25 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"egg\"} -> I found 25 matching dishes in Mumbai, but none that work: 25 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"fried\"} -> 4 safe matches in Mumbai"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Chaat Darbar 92**:\n- 1 × Schezwan Fried Rice (Regular), ₹286\nTotal **₹286**, about **42 min** to City centre, Mumbai.\nReply **yes** to order, or tell me what to change.",
-     "ms": 39
+     "ms": 23,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D2289\",\"quantity\":1} -> 1 item, ₹286",
+      "preview_order {} -> ₹286, arrives in about 42 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW68F19A0E63** is placed with Chaat Darbar 92. ₹286, arriving in about 42 min. I'll post updates here.",
-     "ms": 26
+     "genie": "Order **TW0C5EF73654** is placed with Chaat Darbar 92. ₹286, arriving in about 42 min. I'll post updates here.",
+     "ms": 19,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_4e36878ae2ad453b6ac9ecbdba9c1007\"} -> TW0C5EF73654: placed"
+     ]
     }
    ],
    "tool_calls": 8,
-   "first_ms": 55,
+   "first_ms": 22,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -832,16 +1069,24 @@
     {
      "user": "a dessert under 150",
      "genie": "Gulab Jamun (Combo) from Sweet Co 111 fits best: rated 4.9, spice 0 out of 5.\n\nHere's your order from **Sweet Co 111**:\n- 1 × Gulab Jamun (Combo), ₹100\nTotal **₹100**, about **46 min** to City centre, Delhi.\nReply **yes** to order, or tell me what to change.",
-     "ms": 78
+     "ms": 50,
+     "tools": [
+      "search_restaurants {\"max_price\":150,\"limit\":8,\"query\":\"dessert\"} -> 22 safe matches in Delhi",
+      "add_to_cart {\"dish_id\":\"D2773\",\"quantity\":1} -> 1 item, ₹100",
+      "preview_order {} -> ₹100, arrives in about 46 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW2840C0029E** is placed with Sweet Co 111. ₹100, arriving in about 46 min. I'll post updates here.",
-     "ms": 53
+     "genie": "Order **TWDC7547B52F** is placed with Sweet Co 111. ₹100, arriving in about 46 min. I'll post updates here.",
+     "ms": 43,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_9b9bf38e88967f43c42a643d7184df10\"} -> TWDC7547B52F: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 78,
+   "first_ms": 50,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -862,16 +1107,24 @@
     {
      "user": "a vegetarian dinner without dairy under 350",
      "genie": "Idli Sambar (Large) from Dosa Darbar 58 fits best: rated 4.9, spice 0 out of 5.\n\nHere's your order from **Dosa Darbar 58**:\n- 1 × Idli Sambar (Large), ₹272\nTotal **₹272**, about **49 min** to City centre, Hyderabad.\nReply **yes** to order, or tell me what to change.",
-     "ms": 100
+     "ms": 34,
+     "tools": [
+      "search_restaurants {\"max_price\":350,\"limit\":8} -> 138 safe matches in Hyderabad",
+      "add_to_cart {\"dish_id\":\"D1438\",\"quantity\":1} -> 1 item, ₹272",
+      "preview_order {} -> ₹272, arrives in about 49 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW52F8C173A5** is placed with Dosa Darbar 58. ₹272, arriving in about 49 min. I'll post updates here.",
-     "ms": 86
+     "genie": "Order **TWF777BBCF6E** is placed with Dosa Darbar 58. ₹272, arriving in about 49 min. I'll post updates here.",
+     "ms": 34,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_9ccb0aba92972ce12f64d913cdee4487\"} -> TWF777BBCF6E: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 100,
+   "first_ms": 34,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -891,22 +1144,34 @@
    "turns": [
     {
      "user": "chicken biryani for two",
-     "genie": "Nothing in Pune matches \"chicken biryani\". The closest I can offer is **Chicken Kathi Roll** from Dosa Cafe 53 for ₹136, about 29 min. Would you like 2 of those instead?",
-     "ms": 74
+     "genie": "Nothing in Pune matches \"chicken biryani\". Cuisines here: Street Food, Chinese, North Indian, Desserts, South Indian. The closest I can offer is **Chicken Kathi Roll** from Dosa Cafe 53 for ₹136, about 29 min. Would you like 2 of those instead?",
+     "ms": 23,
+     "tools": [
+      "search_restaurants {\"max_price\":250,\"limit\":8,\"query\":\"chicken biryani\"} -> Nothing in Pune matches \"chicken biryani\". Cuisines here: Street Food, Chinese, North Indian, Desserts, South Indian.",
+      "search_restaurants {\"limit\":8,\"query\":\"chicken biryani\"} -> Nothing in Pune matches \"chicken biryani\". Cuisines here: Street Food, Chinese, North Indian, Desserts, South Indian.",
+      "search_restaurants {\"max_price\":250,\"limit\":8,\"query\":\"chicken\"} -> 26 safe matches in Pune"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Dosa Cafe 53**:\n- 2 × Chicken Kathi Roll, ₹272\nTotal **₹272**, about **29 min** to City centre, Pune.\nReply **yes** to order, or tell me what to change.",
-     "ms": 38
+     "ms": 21,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D1301\",\"quantity\":2} -> 1 item, ₹272",
+      "preview_order {} -> ₹272, arrives in about 29 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW03C4F97A5A** is placed with Dosa Cafe 53. ₹272, arriving in about 29 min. I'll post updates here.",
-     "ms": 30
+     "genie": "Order **TW9CAD8ABF5D** is placed with Dosa Cafe 53. ₹272, arriving in about 29 min. I'll post updates here.",
+     "ms": 11,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_06fd8cdc66fbf493d690744ecca126ec\"} -> TW9CAD8ABF5D: placed"
+     ]
     }
    ],
    "tool_calls": 6,
-   "first_ms": 74,
+   "first_ms": 23,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -927,16 +1192,24 @@
     {
      "user": "jain food, gluten free",
      "genie": "Millet Khichdi (Regular) from Green Express 30 fits best: rated 4.9, spice 0 out of 5.\n\nHere's your order from **Green Express 30**:\n- 1 × Millet Khichdi (Regular), ₹338\nTotal **₹338**, about **37 min** to City centre, Chennai.\nReply **yes** to order, or tell me what to change.",
-     "ms": 58
+     "ms": 37,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8} -> 111 safe matches in Chennai",
+      "add_to_cart {\"dish_id\":\"D0740\",\"quantity\":1} -> 1 item, ₹338",
+      "preview_order {} -> ₹338, arrives in about 37 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWFE95F46613** is placed with Green Express 30. ₹338, arriving in about 37 min. I'll post updates here.",
-     "ms": 63
+     "genie": "Order **TW2E2DF0BBB2** is placed with Green Express 30. ₹338, arriving in about 37 min. I'll post updates here.",
+     "ms": 31,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_fbf86003b86e369766aa862aa95c54c9\"} -> TW2E2DF0BBB2: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 58,
+   "first_ms": 37,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -957,21 +1230,33 @@
     {
      "user": "chinese food, I am allergic to soy",
      "genie": "I found 100 matching dishes in Bengaluru, but none that work: 25 closed right now, 75 not suitable for your diet or allergies. The closest I can offer is **Dabeli (Large)** from Urban Junction 109 for ₹92, about 19 min. Would you like that instead?",
-     "ms": 52
+     "ms": 33,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"chinese\"} -> I found 100 matching dishes in Bengaluru, but none that work: 25 closed right now, 75 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"chinese\"} -> I found 100 matching dishes in Bengaluru, but none that work: 25 closed right now, 75 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8} -> 307 safe matches in Bengaluru"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Urban Junction 109**:\n- 1 × Dabeli (Large), ₹92\nTotal **₹92**, about **19 min** to City centre, Bengaluru.\nReply **yes** to order, or tell me what to change.",
-     "ms": 21
+     "ms": 34,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D2718\",\"quantity\":1} -> 1 item, ₹92",
+      "preview_order {} -> ₹92, arrives in about 19 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW4C485FAD73** is placed with Urban Junction 109. ₹92, arriving in about 19 min. I'll post updates here.",
-     "ms": 24
+     "genie": "Order **TW6EDCB847E7** is placed with Urban Junction 109. ₹92, arriving in about 19 min. I'll post updates here.",
+     "ms": 31,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_2cb6dda847e99ddbe0bebdc98d080097\"} -> TW6EDCB847E7: placed"
+     ]
     }
    ],
    "tool_calls": 6,
-   "first_ms": 52,
+   "first_ms": 33,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -991,11 +1276,12 @@
     {
      "user": "make it two",
      "genie": "Happy to, but your cart is empty. Which dish would you like, and how many?",
-     "ms": 32
+     "ms": 46,
+     "tools": []
     }
    ],
    "tool_calls": 0,
-   "first_ms": 32,
+   "first_ms": 46,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -1016,21 +1302,35 @@
     {
      "user": "egg fried rice please",
      "genie": "I found 16 matching dishes in Delhi, but none that work: 16 not suitable for your diet or allergies. The closest I can offer is **Schezwan Fried Rice (Combo)** from Coastal Corner 75 for ₹272, about 25 min. Would you like that instead?",
-     "ms": 56
+     "ms": 62,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"egg fried rice\"} -> I found 16 matching dishes in Delhi, but none that work: 16 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"egg fried rice\"} -> I found 16 matching dishes in Delhi, but none that work: 16 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"egg\"} -> I found 16 matching dishes in Delhi, but none that work: 16 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"egg\"} -> I found 16 matching dishes in Delhi, but none that work: 16 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"fried\"} -> 16 safe matches in Delhi"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Coastal Corner 75**:\n- 1 × Schezwan Fried Rice (Combo), ₹272\nTotal **₹272**, about **25 min** to City centre, Delhi.\nReply **yes** to order, or tell me what to change.",
-     "ms": 40
+     "ms": 51,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D1865\",\"quantity\":1} -> 1 item, ₹272",
+      "preview_order {} -> ₹272, arrives in about 25 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWE400F760AB** is placed with Coastal Corner 75. ₹272, arriving in about 25 min. I'll post updates here.",
-     "ms": 26
+     "genie": "Order **TW59F281EB5B** is placed with Coastal Corner 75. ₹272, arriving in about 25 min. I'll post updates here.",
+     "ms": 45,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_419de4df369751639c682ebfcc8f0b0d\"} -> TW59F281EB5B: placed"
+     ]
     }
    ],
    "tool_calls": 8,
-   "first_ms": 56,
+   "first_ms": 62,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -1049,17 +1349,22 @@
    "turns": [
     {
      "user": "a dessert under 150",
-     "genie": "Nothing in Hyderabad matches \"dessert\". Nothing else that suits you fits within ₹150 either. Should I look beyond that?",
-     "ms": 54
+     "genie": "Nothing in Hyderabad matches \"dessert\". Cuisines here: Biryani, South Indian, Seafood, Healthy. Nothing else that suits you fits within ₹150 either. Should I look beyond that?",
+     "ms": 23,
+     "tools": [
+      "search_restaurants {\"max_price\":150,\"limit\":8,\"query\":\"dessert\"} -> Nothing in Hyderabad matches \"dessert\". Cuisines here: Biryani, South Indian, Seafood, Healthy.",
+      "search_restaurants {\"max_price\":150,\"limit\":8} -> I found 500 matching dishes in Hyderabad, but none that work: 25 closed right now, 281 not suitable for your diet or allergies, 194 above the price limit."
+     ]
     },
     {
      "user": "yes",
      "genie": "Happy to help you choose. Are you in the mood for something in particular: a proper meal like biryani or curry, street food, or something sweet?",
-     "ms": 73
+     "ms": 20,
+     "tools": []
     }
    ],
    "tool_calls": 2,
-   "first_ms": 54,
+   "first_ms": 23,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -1080,16 +1385,24 @@
     {
      "user": "a vegetarian dinner without dairy under 350",
      "genie": "Vada Pav from Dosa Darbar 101 fits best: rated 4.9, spice 2 out of 5.\n\nHere's your order from **Dosa Darbar 101**:\n- 1 × Vada Pav, ₹92\nTotal **₹92**, about **52 min** to City centre, Pune.\nReply **yes** to order, or tell me what to change.",
-     "ms": 59
+     "ms": 39,
+     "tools": [
+      "search_restaurants {\"max_price\":350,\"limit\":8} -> 202 safe matches in Pune",
+      "add_to_cart {\"dish_id\":\"D2505\",\"quantity\":1} -> 1 item, ₹92",
+      "preview_order {} -> ₹92, arrives in about 52 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWD35B9AD10D** is placed with Dosa Darbar 101. ₹92, arriving in about 52 min. I'll post updates here.",
-     "ms": 28
+     "genie": "Order **TW8EE9EB3BCE** is placed with Dosa Darbar 101. ₹92, arriving in about 52 min. I'll post updates here.",
+     "ms": 54,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_8ac389d392fc0a0731f737e4bb0ca53e\"} -> TW8EE9EB3BCE: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 59,
+   "first_ms": 39,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -1110,16 +1423,24 @@
     {
      "user": "chicken biryani for two",
      "genie": "Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 fits best: rated 4.9, spice 4 out of 5.\n\nHere's your order from **Sweet Kitchen 36**:\n- 2 × Hyderabadi Chicken Biryani (Combo), ₹456\nTotal **₹456**, about **50 min** to City centre, Chennai.\nReply **yes** to order, or tell me what to change.",
-     "ms": 94
+     "ms": 25,
+     "tools": [
+      "search_restaurants {\"max_price\":250,\"limit\":8,\"query\":\"chicken biryani\"} -> 13 safe matches in Chennai",
+      "add_to_cart {\"dish_id\":\"D0893\",\"quantity\":2} -> 1 item, ₹456",
+      "preview_order {} -> ₹456, arrives in about 50 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TWB0B3391BE5** is placed with Sweet Kitchen 36. ₹456, arriving in about 50 min. I'll post updates here.",
-     "ms": 52
+     "genie": "Order **TWEC2E1FAC3D** is placed with Sweet Kitchen 36. ₹456, arriving in about 50 min. I'll post updates here.",
+     "ms": 20,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_4983bffecd7f3e79bc87af05f7901147\"} -> TWEC2E1FAC3D: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 94,
+   "first_ms": 25,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -1140,16 +1461,24 @@
     {
      "user": "jain food, gluten free",
      "genie": "Medu Vada from Sweet Corner 85 fits best: rated 4.9, spice 1 out of 5.\n\nHere's your order from **Sweet Corner 85**:\n- 1 × Medu Vada, ₹341\nTotal **₹341**, about **22 min** to City centre, Bengaluru.\nReply **yes** to order, or tell me what to change.",
-     "ms": 43
+     "ms": 47,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8} -> 133 safe matches in Bengaluru",
+      "add_to_cart {\"dish_id\":\"D2106\",\"quantity\":1} -> 1 item, ₹341",
+      "preview_order {} -> ₹341, arrives in about 22 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW3151181082** is placed with Sweet Corner 85. ₹341, arriving in about 22 min. I'll post updates here.",
-     "ms": 36
+     "genie": "Order **TW3381A260BB** is placed with Sweet Corner 85. ₹341, arriving in about 22 min. I'll post updates here.",
+     "ms": 36,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_4b8b3c61ccc300464af9f611302fce2c\"} -> TW3381A260BB: placed"
+     ]
     }
    ],
    "tool_calls": 4,
-   "first_ms": 43,
+   "first_ms": 47,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -1170,21 +1499,33 @@
     {
      "user": "chinese food, I am allergic to soy",
      "genie": "I found 25 matching dishes in Mumbai, but none that work: 25 not suitable for your diet or allergies. The closest I can offer is **Veg Dum Biryani (Combo)** from Masala Cafe 68 for ₹184, about 41 min. Would you like that instead?",
-     "ms": 24
+     "ms": 31,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"chinese\"} -> I found 25 matching dishes in Mumbai, but none that work: 25 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"chinese\"} -> I found 25 matching dishes in Mumbai, but none that work: 25 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8} -> 251 safe matches in Mumbai"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Masala Cafe 68**:\n- 1 × Veg Dum Biryani (Combo), ₹184\nTotal **₹184**, about **41 min** to City centre, Mumbai.\nReply **yes** to order, or tell me what to change.",
-     "ms": 43
+     "ms": 22,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D1696\",\"quantity\":1} -> 1 item, ₹184",
+      "preview_order {} -> ₹184, arrives in about 41 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW56F5459DCA** is placed with Masala Cafe 68. ₹184, arriving in about 41 min. I'll post updates here.",
-     "ms": 20
+     "genie": "Order **TW1006E588DD** is placed with Masala Cafe 68. ₹184, arriving in about 41 min. I'll post updates here.",
+     "ms": 36,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_c1a3a44b51a736686975c637b5e7b954\"} -> TW1006E588DD: placed"
+     ]
     }
    ],
    "tool_calls": 6,
-   "first_ms": 24,
+   "first_ms": 31,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -1204,11 +1545,12 @@
     {
      "user": "make it two",
      "genie": "Happy to, but your cart is empty. Which dish would you like, and how many?",
-     "ms": 17
+     "ms": 43,
+     "tools": []
     }
    ],
    "tool_calls": 0,
-   "first_ms": 17,
+   "first_ms": 43,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0
@@ -1228,22 +1570,38 @@
    "turns": [
     {
      "user": "egg fried rice please",
-     "genie": "Nothing in Hyderabad matches \"egg fried rice\". The closest I can offer is **Lemon Rice (Combo)** from Green Hub 82 for ₹228, about 45 min. Would you like that instead?",
-     "ms": 59
+     "genie": "Nothing in Hyderabad matches \"egg fried rice\". Cuisines here: Biryani, South Indian, Seafood, Healthy. The closest I can offer is **Lemon Rice (Combo)** from Green Hub 82 for ₹228, about 45 min. Would you like that instead?",
+     "ms": 65,
+     "tools": [
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"egg fried rice\"} -> Nothing in Hyderabad matches \"egg fried rice\". Cuisines here: Biryani, South Indian, Seafood, Healthy.",
+      "search_restaurants {\"limit\":8,\"query\":\"egg fried rice\"} -> Nothing in Hyderabad matches \"egg fried rice\". Cuisines here: Biryani, South Indian, Seafood, Healthy.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"egg\"} -> I found 24 matching dishes in Hyderabad, but none that work: 4 closed right now, 20 not suitable for your diet or allergies.",
+      "search_restaurants {\"limit\":8,\"query\":\"egg\"} -> I found 24 matching dishes in Hyderabad, but none that work: 4 closed right now, 20 not suitable for your diet or allergies.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"fried\"} -> Nothing in Hyderabad matches \"fried\". Cuisines here: Biryani, South Indian, Seafood, Healthy.",
+      "search_restaurants {\"limit\":8,\"query\":\"fried\"} -> Nothing in Hyderabad matches \"fried\". Cuisines here: Biryani, South Indian, Seafood, Healthy.",
+      "search_restaurants {\"max_price\":500,\"limit\":8,\"query\":\"rice\"} -> 17 safe matches in Hyderabad"
+     ]
     },
     {
      "user": "yes",
      "genie": "Here's your order from **Green Hub 82**:\n- 1 × Lemon Rice (Combo), ₹228\nTotal **₹228**, about **45 min** to City centre, Hyderabad.\nReply **yes** to order, or tell me what to change.",
-     "ms": 32
+     "ms": 39,
+     "tools": [
+      "add_to_cart {\"dish_id\":\"D2039\",\"quantity\":1} -> 1 item, ₹228",
+      "preview_order {} -> ₹228, arrives in about 45 min"
+     ]
     },
     {
      "user": "yes",
-     "genie": "Order **TW3D5E3B6103** is placed with Green Hub 82. ₹228, arriving in about 45 min. I'll post updates here.",
-     "ms": 23
+     "genie": "Order **TW74F3F26A7B** is placed with Green Hub 82. ₹228, arriving in about 45 min. I'll post updates here.",
+     "ms": 20,
+     "tools": [
+      "place_order {\"confirmation_id\":\"cnf_ba5518e99230aabbc6a5e8da76878d55\"} -> TW74F3F26A7B: placed"
+     ]
     }
    ],
    "tool_calls": 10,
-   "first_ms": 59,
+   "first_ms": 65,
    "tokens_in": 0,
    "tokens_out": 0,
    "llm_calls": 0

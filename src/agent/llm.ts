@@ -31,7 +31,7 @@ async function streamOne(p: Provider, messages: ChatMessage[], tools: ToolSpec[]
   const clean = p.name === "gemini" ? messages
     : messages.map((m) => m.tool_calls ? { ...m, tool_calls: m.tool_calls.map(({ extra_content: _, ...c }) => c) } : m);
   const res = await fetch(`${p.url}/chat/completions`, {
-    method: "POST", signal: AbortSignal.timeout(30_000),
+    method: "POST", signal: AbortSignal.timeout(12_000),
     headers: { Authorization: `Bearer ${p.key}`, "Content-Type": "application/json" },
     body: JSON.stringify({ model: p.model, messages: clean, tools, temperature: 0.2, stream: true, stream_options: { include_usage: true } }),
   });

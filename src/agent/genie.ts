@@ -134,7 +134,8 @@ async function handleAnswer(turn: Turn): Promise<boolean> {
       if (!top) turn.say("Nothing on that menu suits your diet and allergies. Want something from another place?");
       else {
         turn.say(`Their best-rated dish that suits you is ${top.name}.`);
-        await turn.call("add_to_cart", { dish_id: top.dish_id, quantity: 1, ...(turn.cart.items.length ? { replace_cart: true } : {}) });
+        const added = await turn.call("add_to_cart", { dish_id: top.dish_id, quantity: 1, ...(turn.cart.items.length ? { replace_cart: true } : {}) });
+        if (!added.ok) turn.say(` But I can't add it: ${added.data.message}`);
       }
     }
     return true;
@@ -156,11 +157,11 @@ HOW TO WORK
 - Clear request (a dish, cuisine, taste, price or restaurant): act. Search, pick the best match, add it to the cart. Do not ask permission to add; the user confirms later.
 - Unclear request with nothing to go on ("something nice", or "make it two" with an empty cart): ask ONE short question and call no tools.
 - Edits: "make it two" sets quantity 2 with update_cart_item. To swap, call get_menu for the cart's restaurant, add the new dish, then set the old one to 0.
-- "For two" means quantity 2. Keep the cart total within the budget and any price the user gave.
+- "For two" means quantity 2. Keep the cart total within the budget and any price the user gave: when searching for N portions, set max_price to that amount divided by N.
 - If nothing matches, say why in one sentence, then offer one real alternative you found with a search and ask if they want it. Do not add an alternative dish without asking.
 - If a restaurant name is not found, ask whether they meant the first similar name. Name only that one.
 - When you offer an alternative, name exactly one dish and its restaurant, spelled as in the tool result.
-- After you change the cart, the app itself shows the preview and asks for the yes. So put all cart changes in one message, with one short sentence for the user on why you picked it in closing_message. Do not list the cart, do not ask for confirmation, and never say an order was placed.
+- After you change the cart, the app itself shows the preview and asks for the yes. So put all cart changes in one message, with one short sentence for the user on why you picked it in closing_message. Do not list the cart and do not ask for confirmation. Nothing is ordered at this point, so never say "ordered" or "on its way".
 
 RULES
 - Only name dishes, prices and restaurants that a tool returned.
@@ -173,7 +174,7 @@ RULES
 function withClosing(tool: string, schema: unknown): unknown {
   if (!CHANGES_CART.has(tool)) return schema;
   const s = schema as { properties: object };
-  return { ...s, properties: { ...s.properties, closing_message: { type: "string", description: "One short sentence to the user, in their language, on why this suits them. Set it on the last cart change." } } };
+  return { ...s, properties: { ...s.properties, closing_message: { type: "string", description: "One short sentence to the user, in their language, on why this suits them. Set it on the last cart change. Nothing is ordered yet, so never say it is." } } };
 }
 
 interface Found { dishes: { dish_id: string; name: string; restaurant: string }[]; similar: { restaurant_id: string; name: string }[] }
@@ -248,9 +249,10 @@ async function runLlm(turn: Turn, ctx: Ctx, client: Client): Promise<boolean> {
       messages.push({ role: "tool", tool_call_id: c.id, content: result });
     }
     if (finished && closing) {
-      if (!answer.content) turn.say(closing);
+      if (!answer.content && !/\border(?:ed|s? (?:is |was |has been )?placed)\b|\bon (?:its|the) way\b/i.test(closing)) turn.say(closing);
       return true; // saves a model call: the preview follows from code
     }
   }
-  return true;
+  // Out of steps without an answer: the rule engine gives one, unless the cart already changed.
+  return turn.meta.trace!.some((s) => s.ok && CHANGES_CART.has(s.tool));
 }

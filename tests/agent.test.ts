@@ -124,3 +124,16 @@ test("model: yes to an offered dish works without the model, with the quantity a
   assert.equal(yes.meta.preview?.cart.items[0].quantity, 10);
   assert.ok(yes.meta.preview!.needs_second_confirmation);
 });
+
+test("model: going round in circles ends in a rule-engine answer, not an apology", async () => {
+  const u = await makeUser({ diet: "veg", allergens: ["tree_nut"], city: "Mumbai" });
+  const r = await withModel(Array.from({ length: 6 }, () => ({ tool: ["search_restaurants", { query: "ice cream" }] as [string, object] })), () => talk(u, "a dessert under 150"));
+  assert.equal(r.meta.engine, "rules");
+  assert.match(r.reply, /Cuisines here: .*The closest I can offer/);
+});
+
+test("model: a premature 'ordered' is not shown", async () => {
+  const u = await makeUser({ diet: "nonveg", city: "Bengaluru" });
+  const r = await withModel([{ tool: ["add_to_cart", { dish_id: "D0001", closing_message: "Ordered a crisp dosa!" }] }], () => talk(u, "a dosa"));
+  assert.doesNotMatch(r.reply, /Ordered/);
+});

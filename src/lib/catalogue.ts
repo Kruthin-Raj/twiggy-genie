@@ -106,12 +106,14 @@ export async function search(input: SearchInput, ctx: Ctx) {
   if (!left.length) {
     if (named.length) explanation = `I found ${named.length} matching dishes in ${ctx.user.city}, but none that work: ${removed.join(", ")}.`;
     else {
-      did_you_mean = restaurants
-        .filter((r) => r.city === ctx.user.city)
+      const similar = restaurants
+        .filter((r) => r.city === ctx.user.city && r.is_open)
         .map((r) => ({ r, hits: tokens(r.name).filter((w) => words.includes(w)).reduce((n, w) => n + (/\d/.test(w) ? 3 : 1), 0) }))
-        .filter((x) => x.hits > 0).sort((a, b) => b.hits - a.hits).slice(0, 3)
-        .map(({ r }) => ({ restaurant_id: r.id, name: r.name }));
-      explanation = `Nothing in ${ctx.user.city} matches "${[input.query, input.cuisine].filter(Boolean).join(" ")}".`;
+        .filter((x) => x.hits > 0).sort((a, b) => b.hits - a.hits);
+      // Only the closest: a weaker match beside it just invites a wrong guess.
+      did_you_mean = similar.filter((x) => x.hits === similar[0].hits).slice(0, 3).map(({ r }) => ({ restaurant_id: r.id, name: r.name }));
+      explanation = `Nothing in ${ctx.user.city} matches "${[input.query, input.cuisine].filter(Boolean).join(" ")}".`
+        + (did_you_mean.length ? "" : ` Cuisines here: ${[...new Set(restaurants.filter((r) => r.city === ctx.user.city).map((r) => r.cuisine))].join(", ")}.`);
     }
   }
   return {

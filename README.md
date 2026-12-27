@@ -2,8 +2,8 @@
 
 Order food by talking to it. Twiggy is a food delivery backend for six Indian cities, exposed as an MCP server. People can order by hand from the menus, or ask Genie, a web agent that uses the same MCP tools that Claude, Cursor or any other assistant would use.
 
-- **Live app:** _add your Vercel URL_
-- **MCP endpoint:** `<live app>/mcp`
+- **Live app:** https://twiggy-genie-kruthin-raj.vercel.app
+- **MCP endpoint:** `https://twiggy-genie-kruthin-raj.vercel.app/mcp`
 - **Design and trade-offs:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Run it locally
@@ -36,7 +36,7 @@ curl -X POST http://localhost:3000/api/eval/token -H "Content-Type: application/
 **Cursor**, in `mcp.json`:
 
 ```json
-{ "mcpServers": { "twiggy": { "url": "https://YOUR-APP/mcp", "headers": { "Authorization": "Bearer YOUR_TOKEN" } } } }
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-genie-kruthin-raj.vercel.app/mcp", "headers": { "Authorization": "Bearer YOUR_TOKEN" } } } }
 ```
 
 **Claude Desktop**, in `claude_desktop_config.json`, through the `mcp-remote` bridge:
@@ -44,14 +44,14 @@ curl -X POST http://localhost:3000/api/eval/token -H "Content-Type: application/
 ```json
 { "mcpServers": { "twiggy": {
   "command": "npx",
-  "args": ["-y", "mcp-remote", "https://YOUR-APP/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
+  "args": ["-y", "mcp-remote", "https://twiggy-genie-kruthin-raj.vercel.app/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
   "env": { "TWIGGY_AUTH": "Bearer YOUR_TOKEN" } } } }
 ```
 
 **MCP Inspector:**
 
 ```bash
-npx @modelcontextprotocol/inspector --cli https://YOUR-APP/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-kruthin-raj.vercel.app/mcp --transport http \
   --header "Authorization: Bearer YOUR_TOKEN" --method tools/list
 ```
 
@@ -93,21 +93,21 @@ The web app's manual ordering uses these. They run the same code and input check
 
 ```bash
 npm run eval -- --mode=rules                      # rule engine
-npm run eval -- --url=https://YOUR-APP            # configured model, one intent at a time to respect free quotas
-npm run eval -- --url=https://YOUR-APP --ids=1-25
+npm run eval -- --url=https://twiggy-genie-kruthin-raj.vercel.app            # configured model, one intent at a time to respect free quotas
+npm run eval -- --url=https://twiggy-genie-kruthin-raj.vercel.app --ids=1-25
 ```
 
 ### Rule engine
 
 | Metric | Result |
 |---|---|
-| Date and server | 2026-12-27T07:02Z, http://localhost:3100 |
+| Date and server | 2026-12-27T08:30Z, http://localhost:3100 |
 | Engine | rules |
 | Task success | 40 of 40 (100%) |
 | Constraint violations | 0 |
 | Reached a placed order | 33 |
 | Average tool calls per task | 4.6 |
-| First reply latency | median 48 ms, p95 247 ms |
+| First reply latency | median 42 ms, p95 412 ms |
 | Model calls and tokens | 0 calls, 0 in, 0 out |
 | Cost | $0 (free tier) |
 
@@ -125,13 +125,15 @@ Not measured yet: this needs an API key. Run `npm run eval` and paste `evals/res
 
 1. The first judge passed 40 of 40 while Genie chose a ₹572 biryani for a user with a ₹500 budget, although cheaper ones were available. The transcripts showed it, the score did not. Search now tries the budget first, and the judge also checks that the food matches the request.
 2. Refusals carried `structuredContent` that did not match the tool's output schema. The official MCP client rejects that, so every guardrail looked like a crash. Errors are now sent as text.
+3. The first run with a real model also scored 40 of 40, and again the transcripts disagreed. Mumbai and Hyderabad have no dessert places, so the model guessed "gulab jamun", "ice cream" and "chocolate" until it ran out of steps and replied "Sorry, I lost track of that", which the judge accepted. Now an empty search lists the cuisines that do exist, running out of steps hands over to the rule engine, and the judge fails any task where the user keeps saying yes and nothing is ordered although a safe dish fits the price.
+4. In the same run the model wrote "Ordered two biryanis" before the user had confirmed. No order existed, because the model cannot place one, but the sentence was wrong. Code now drops such a line, and the judge fails it.
 
 ## Tests
 
 ```bash
-npm test                                          # 28 tests, no network needed
+npm test                                          # 30 tests, no network needed
 npm run typecheck
-npm run mcp:smoke -- --url=https://YOUR-APP       # official MCP client against a live server
+npm run mcp:smoke -- --url=https://twiggy-genie-kruthin-raj.vercel.app       # official MCP client against a live server
 ```
 
 ## Deploy for free (Vercel and Neon)

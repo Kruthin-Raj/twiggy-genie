@@ -13,7 +13,7 @@ export function compact(tool: string, { ok, data }: ToolResult): string {
       return data.total_matching_dishes
         ? `${data.total_matching_dishes} dishes match in ${data.city}.\n` + data.restaurants.map((r: any) =>
           `${r.restaurant_id} ${r.name} (${r.cuisine}, ${r.rating}★)\n` + r.matching_dishes.map((d: any) => `  ${dishLine(d)}`).join("\n")).join("\n")
-        : `${data.explanation}` + (data.did_you_mean.length ? ` Similar names: ${data.did_you_mean.map((r: any) => `${r.name} (${r.restaurant_id})`).join(", ")}` : "");
+        : `${data.explanation}` + (data.did_you_mean.length ? ` Similar names: ${data.did_you_mean.map((r: any) => `${r.name} (${r.restaurant_id})`).join(", ")}` : " Do not try other words for the same thing. Search once more without a query, then offer the best dish you find, or say that nothing fits.");
     case "get_menu":
       return `${data.restaurant.name}, ${data.restaurant.is_open ? "open" : "CLOSED"}. Dishes this user can have:\n`
         + (data.dishes.filter((d: any) => d.can_order).map(dishLine).join("\n") || "none");

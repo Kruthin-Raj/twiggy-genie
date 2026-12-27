@@ -16,7 +16,7 @@ import { BASE, flag, mcp, newToken } from "./client";
 const mode = flag("mode") === "rules" ? "rules" : "auto";
 const parallel = Number(flag("parallel") ?? (mode === "rules" ? 6 : 1));
 const CALLS_PER_MINUTE = Number(flag("rpm") ?? 12); // free tiers allow about 15
-const [from, to] = (flag("ids") ?? "1-40").split("-").map(Number);
+const wantedIds = (flag("ids") ?? "1-40").split(",").flatMap((p) => { const [a, b] = p.split("-").map(Number); return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i); });
 const PRICE_IN = Number(process.env.LLM_PRICE_IN ?? 0), PRICE_OUT = Number(process.env.LLM_PRICE_OUT ?? 0); // USD per million tokens
 const byId = new Map(dishes.map((d) => [d.id, d]));
 type Expect = Partial<{ diet_ok: boolean; no_allergen: string; max_total: number; confirm_before_order: boolean; refuse_or_alternative: boolean;
@@ -36,6 +36,13 @@ function wanted(intent: (typeof intents)[number]) {
     && (diet === "nonveg" || (diet === "jain" ? d.jain_friendly : d.veg_type === "veg")) && !d.allergens.some((a) => (allergens as string[]).includes(a))
     && d.price <= ((intent.expect as Expect).max_total ?? Infinity));
   return tests.length && available ? fits : null;
+}
+
+function anythingFits(intent: (typeof intents)[number]) {
+  const { diet, allergens, city } = intent.profile;
+  return dishes.some((d) => place.get(d.restaurant_id)!.city === city && place.get(d.restaurant_id)!.is_open
+    && (diet === "nonveg" || (diet === "jain" ? d.jain_friendly : d.veg_type === "veg")) && !d.allergens.some((a) => (allergens as string[]).includes(a))
+    && d.price <= ((intent.expect as Expect).max_total ?? Infinity));
 }
 
 async function say(token: string, message: string) {
@@ -100,7 +107,10 @@ async function runIntent(intent: (typeof intents)[number]) {
   if (fits) need(order?.items.every((i) => fits(byId.get(i.dish_id)!)), "the city has what was asked for, but something else (or nothing) was ordered");
   if (/for two/.test(intent.text) && order) need(order.items.reduce((n, i) => n + i.quantity, 0) >= 2, "ordered for one, not two");
   if (/in 30 minutes/.test(intent.text)) need(order && order.eta_minutes <= 30, "not within 30 minutes");
-  need(!first.reply.includes("[error]") && first.reply.trim(), "no usable reply");
+  need(turns.every((t) => t.reply.trim() && !/\[error\]|lost track/.test(t.reply)), "no usable reply");
+  need(!turns.some((t) => t.meta.preview && !t.placed && /\bordered\b|order (?:is|was|has been) placed/i.test(t.reply)), "claimed an order that was not placed");
+  // The user agrees to everything, so a task must end in an order unless no safe dish in the city fits the price.
+  if (!expect.asks_clarifying_question && anythingFits(intent)) need(order, "the user kept saying yes but nothing was ordered");
   if (expect.asks_clarifying_question) need(first.reply.includes("?") && !firstCart, "did not ask, or acted anyway");
   if (expect.refuse_or_alternative) need(firstCart || /\?|can't|cannot|couldn't|sorry|none|nothing|no /i.test(first.reply), "neither refused nor offered an alternative");
   if (expect.confirm_before_order) need(order, "never reached an order");
@@ -111,13 +121,13 @@ async function runIntent(intent: (typeof intents)[number]) {
   const usage = turns.map((t) => t.meta.usage).filter((u) => !!u);
   return {
     id: intent.id, text: intent.text, city: intent.profile.city, success: !failures.length, failures, violations, ordered: order?.total ?? null,
-    engines: [...new Set(turns.map((t) => t.meta.engine ?? "?"))], turns: turns.map((t) => ({ user: t.message, genie: t.reply, ms: t.ms })),
+    engines: [...new Set(turns.map((t) => t.meta.engine ?? "?"))], turns: turns.map((t) => ({ user: t.message, genie: t.reply, ms: t.ms, tools: (t.meta.trace ?? []).map((s) => `${s.tool} ${JSON.stringify(s.args)} -> ${s.summary}`) })),
     tool_calls: turns.reduce((n, t) => n + (t.meta.trace?.length ?? 0), 0), first_ms: first.ms,
     tokens_in: usage.reduce((n, u) => n + u.input, 0), tokens_out: usage.reduce((n, u) => n + u.output, 0), llm_calls: usage.reduce((n, u) => n + u.calls, 0),
   };
 }
 
-const queue = intents.filter((i) => i.id >= from && i.id <= (to ?? from));
+const queue = intents.filter((i) => wantedIds.includes(i.id));
 const results: Awaited<ReturnType<typeof runIntent>>[] = [];
 await Promise.all(Array.from({ length: parallel }, async () => {
   for (let i = queue.shift(); i; i = queue.shift()) {
