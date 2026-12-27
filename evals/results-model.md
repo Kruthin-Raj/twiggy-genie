@@ -1,11 +1,11 @@
 | Metric | Result |
 |---|---|
-| Date and server | 2026-12-27T08:31Z, http://localhost:3100 |
+| Date and server | 2026-12-27T16:04Z, https://twiggy-genie-kruthin-raj.vercel.app |
 | Engine | gemini:gemini-flash-lite-latest |
-| Task success | 6 of 6 (100%) |
+| Task success | 39 of 40 (98%) |
 | Constraint violations | 0 |
-| Reached a placed order | 5 |
-| Average tool calls per task | 5.3 |
-| First reply latency | median 3774 ms, p95 7716 ms |
-| Model calls and tokens | 23 calls, 38945 in, 568 out |
+| Reached a placed order | 33 |
+| Average tool calls per task | 4.2 |
+| First reply latency | median 4096 ms, p95 8580 ms |
+| Model calls and tokens | 110 calls, 192249 in, 3539 out |
 | Cost | $0 (free tier) |

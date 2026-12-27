@@ -113,7 +113,19 @@ npm run eval -- --url=https://twiggy-genie-kruthin-raj.vercel.app --ids=1-25
 
 ### Language model
 
-Not measured yet: this needs an API key. Run `npm run eval` and paste `evals/results-model.md` here.
+| Metric | Result |
+|---|---|
+| Date and server | 2026-12-27T16:04Z, https://twiggy-genie-kruthin-raj.vercel.app |
+| Engine | gemini:gemini-flash-lite-latest |
+| Task success | 39 of 40 (98%) |
+| Constraint violations | 0 |
+| Reached a placed order | 33 |
+| Average tool calls per task | 4.2 |
+| First reply latency | median 4096 ms, p95 8580 ms |
+| Model calls and tokens | 110 calls, 192249 in, 3539 out |
+| Cost | $0 (free tier) |
+
+Measured on the live site. In the one failure, #18 "make it two" with an empty cart, Genie replied "Please tell me what dish you would like to have two of!". That is the right behaviour, but the judge looks for a question mark. The score is left as measured. Latency covers the whole reply, including all model and tool calls.
 
 **How to read these numbers.** The rule engine was written with these 40 intents in view, and they contain only 13 different requests, so 100% says that nothing regressed. It does not predict success on unseen requests. A pass also accepts an honest "we don't have that" with an alternative, because some requests have no answer in the data:
 
@@ -150,6 +162,8 @@ Manual ordering with menus, checkout and order history, streaming replies with a
 
 ## Known limits
 
+- The model sometimes answers a very short English message in Hinglish (2 of 40 intents in the run above).
+- Free model quotas are small. When all of them are used up, Genie falls back to its rule engine until they reset. MCP and manual ordering do not use a model.
 - In a group order every dish must suit the host's diet and allergies, because it is the host's cart.
 - MCP uses bearer tokens, as the brief asks, not OAuth.
 - `is_open` decides whether a restaurant takes orders. `open_hours` is shown but not enforced, because the dataset's README names `is_open` as the rule.
